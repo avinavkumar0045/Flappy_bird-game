@@ -4,6 +4,8 @@ A small reinforcement learning project that trains a Deep Q-Network (DQN) agent 
 
 This project is built as a learning-focused implementation of core reinforcement learning ideas: environment interaction, epsilon-greedy exploration, experience replay, target network updates, and Q-value optimization.
 
+![Flappy Bird RL Agent](image.png)
+
 ## Project Overview
 
 The agent learns by repeatedly playing the Flappy Bird environment. During training, it stores experiences in replay memory and samples mini-batches to improve a neural network policy. The best model checkpoint is saved inside the `runs/` directory.
@@ -26,6 +28,7 @@ The agent learns by repeatedly playing the Flappy Bird environment. During train
 |-- dqn.py                  # Neural network model for Q-value prediction
 |-- experience_replay.py    # Replay memory implementation
 |-- game_flappy_bird.py     # Manual Flappy Bird environment test
+|-- image.png               # Project preview image
 |-- parameters.yaml         # Hyperparameters for the agent
 |-- requirements.txt        # Python dependencies
 `-- runs/                   # Saved model checkpoints and logs
@@ -82,7 +85,9 @@ If you do not activate the virtual environment, run it directly with:
 .venv/bin/python agent.py flappybirdv0 --train
 ```
 
-Training runs continuously until you stop it manually with `Ctrl+C`. The script prints the episode number, reward, and epsilon value during training.
+For meaningful results, let the model train for a large number of episodes. A good starting range is around `13,000` episodes, and longer experiments can run up to `1,000,000` episodes depending on your system and how much training time you want to give it.
+
+Training is manually stopped in this project. The loop runs continuously, so when you want to end training, press `Ctrl+C` in the terminal. The script prints the episode number, reward, average reward, epsilon value, replay memory size, and average loss during training.
 
 ## How To Test The Trained Agent
 
